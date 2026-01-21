@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IDENTITY.NOW</title>
+  <meta name="description" content="IDENTITY.NOW — The global identity layer for agents, organizations, and systems. Privately held. Discreetly offered." />
+  <meta name="robots" content="index,follow" />
+
+  <meta property="og:title" content="IDENTITY.NOW" />
+  <meta property="og:description" content="The global identity layer for agents, organizations, and systems. Privately held. Discreetly offered." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://identity.now/" />
+
+  <style>
+    /* === IDENTITY.NOW — matches SmartDevices.com system === */
+    :root{
+      --ink: #0f0f10;
+      --muted: #5a5a5f;
+      --muted2: rgba(15,15,16,0.45);
+      --line: rgba(15,15,16,0.12);
+      --panel: rgba(15,15,16,0.02);
+      --panelLine: rgba(15,15,16,0.08);
+      --shadow: 0 10px 28px rgba(15,15,16,0.04);
+      --radius: 20px;
+      --radiusSm: 12px;
+      --track: .14em;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { width: 100%; overflow-x: hidden; }
+
+    body{
+      margin:0;
+      background:#ffffff;
+      color:var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      min-height:100vh;
+      text-align:center;
+      padding:40px;
+
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    .card{
+      width:100%;
+      max-width: 860px;
+      margin: auto 0;
+    }
+
+    h1{
+      width:100%;
+      font-size: clamp(32px, 8vw, 56px);
+      letter-spacing: .06em;
+      margin: 0 auto 18px auto;
+      line-height: 1;
+      white-space: nowrap;
+      text-align:center;
+    }
+
+    .sub{
+      font-size:18px;
+      line-height:1.6;
+      margin: 0 auto;
+      max-width: 54ch;
+    }
+
+    .note{
+      margin-top:20px;
+      color:var(--muted);
+      letter-spacing: var(--track);
+      text-transform:uppercase;
+      font-size:12px;
+    }
+
+    .scarcity{
+      margin-top:20px;
+      color: var(--muted2);
+      letter-spacing: var(--track);
+      text-transform:uppercase;
+      font-size:12px;
+    }
+
+    .body{
+      margin-top:32px;
+      font-size:16px;
+      line-height:1.8;
+    }
+    .body p{ margin: 0 0 14px 0; }
+    .body p:last-child{ margin-bottom: 0; }
+
+    .divider{
+      width: 60%;
+      max-width: 420px;
+      height: 1px;
+      margin: 34px auto;
+      background: var(--line);
+    }
+
+    .section-label{
+      margin-top: 0;
+      color:var(--muted);
+      letter-spacing: var(--track);
+      text-transform:uppercase;
+      font-size:12px;
+    }
+
+    .section{
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .section h2{
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: .02em;
+      color: var(--ink);
+      text-transform: none;
+    }
+
+    .section p{
+      margin: 0 0 14px 0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .section ul{
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* Resources row (optional) */
+    .resource-links{
+      margin-top: 22px;
+      display:flex;
+      justify-content:center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .resource-links a{
+      font-size: 13px;
+      letter-spacing: var(--track);
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .resource-links a:hover{ text-decoration: underline; }
+
+    /* Form panel container */
+    .form-panel{
+      margin-top: 26px;
+      padding: 22px 24px 24px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--panelLine);
+      box-shadow: var(--shadow);
+    }
+
+    .form-title{
+      margin: 0 0 12px 0;
+      color:var(--muted);
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      font-size:12px;
+    }
+
+    .form-divider{
+      width: 46%;
+      max-width: 260px;
+      height: 1px;
+      margin: 14px auto 18px;
+      background: rgba(15,15,16,0.10);
+    }
+
+    /* Inquiry form */
+    .inquiry{
+      margin: 0 auto;
+      max-width: 520px;
+    }
+
+    .fields{
+      display:grid;
+      gap: 10px;
+    }
+
+    .inquiry input,
+    .inquiry textarea{
+      width:100%;
+      border: 1px solid rgba(15,15,16,0.12);
+      background:#fff;
+      color:var(--ink);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font: inherit;
+      font-size: 14px;
+      outline:none;
+    }
+
+    .inquiry textarea{
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .inquiry input:focus,
+    .inquiry textarea:focus{
+      border-color: rgba(15,15,16,0.28);
+    }
+
+    .inquiry button{
+      margin-top: 12px;
+      width:100%;
+      border: 1px solid rgba(15,15,16,0.16);
+      background: var(--ink);
+      color:#fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      cursor:pointer;
+    }
+    .inquiry button:hover{ opacity: 0.92; }
+
+    .status, .formnote{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    footer{
+      margin-top: 50px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    a{ color: var(--muted); text-decoration:none; }
+
+    /* Mobile polish */
+    @media (max-width: 480px){
+      body{ padding: 22px; }
+      .sub{ font-size:16px; }
+      .body{ font-size:15px; }
+      .note, .scarcity, .section-label{ letter-spacing: .12em; }
+      .form-panel{ padding: 22px 18px 20px; border-radius: 14px; }
+      .section{ text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>IDENTITY.NOW</h1>
+    <div class="sub">The global identity layer for agents, organizations, and systems.</div>
+
+    <div class="note">Privately held. Discreetly offered.</div>
+    <div class="scarcity">A singular digital asset. One owner. Global scope.</div>
+
+    <div class="body">
+      <p>As AI agents, autonomous services, and digital organizations proliferate, identity becomes the root layer for trust, permissions, and accountability.</p>
+      <p>This is the canonical namespace for that layer.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Control Layer Overview</div>
+
+    <div class="section">
+      <h2>Overview</h2>
+      <p>Identity.now is the category-defining digital asset for the emerging global identity stack — spanning agent identity, organizational identity, credential systems, verification networks, and interoperability standards.</p>
+
+      <h2>Strategic Rationale</h2>
+      <p>As hardware becomes software-defined and agents become autonomous, identity becomes programmable. Identity.now functions as a canonical root namespace and front door for identity infrastructure.</p>
+
+      <h2>Use Case Spectrum</h2>
+      <ul>
+        <li>Agent identity networks</li>
+        <li>Enterprise IAM / authorization frameworks</li>
+        <li>Credential issuance &amp; verification platforms</li>
+        <li>Trust registries and discovery directories</li>
+        <li>Protocol and service identity resolution</li>
+      </ul>
+
+      <h2>Asset Characteristics</h2>
+      <ul>
+        <li>Single-owner global digital real estate</li>
+        <li>Category-defining naming rights</li>
+        <li>Zero-substitution identity anchor</li>
+        <li>Permanent scarcity and expansion surface</li>
+        <li>Standards gravity and network effects potential</li>
+      </ul>
+    </div>
+
+    <div class="resource-links">
+      <!-- Optional: create these later -->
+      <a href="/strategy.html">Strategic Use Cases →</a>
+      <a href="/valuation.html">Valuation Framework →</a>
+    </div>
+
+    <!-- Inquiry Panel -->
+    <div class="form-panel">
+      <div class="form-title">Stewardship &amp; acquisition inquiries only.</div>
+      <div class="form-divider"></div>
+
+      <form id="inquiry-form" class="inquiry" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="fields">
+          <input name="name" required placeholder="Full name" />
+          <input name="company" required placeholder="Organization" />
+          <input name="email" type="email" required placeholder="Email" />
+          <textarea name="message" required placeholder="Intended use / governance model"></textarea>
+        </div>
+
+        <input type="hidden" name="_subject" value="Identity.now Acquisition Inquiry" />
+        <input type="hidden" name="_next" value="https://identity.now/thanks.html" />
+        <input type="text" name="_gotcha" style="display:none" />
+
+        <button type="submit">Request Executive Brief</button>
+        <div class="status"></div>
+        <div class="formnote">Qualified inquiries only. Please include intended use.</div>
+      </form>
+    </div>
+
+    <footer>
+      <div><strong>Inquiries</strong></div>
+      <div><a href="mailto:contact@identity.now">contact@identity.now</a></div>
+      <div>Confidential process · Qualified buyers only.</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById("inquiry-form");
+      if (!form) return;
+
+      const status = form.querySelector(".status");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (status) status.textContent = "Sending…";
+
+        try {
+          const res = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { "Accept": "application/json" }
+          });
+
+          if (!res.ok) throw new Error("Bad response");
+
+          if (status) status.textContent = "Sent. Redirecting…";
+          form.reset();
+
+          // If you want JS redirect (optional):
+          // window.location.href = "https://identity.now/thanks.html";
+        } catch (err) {
+          if (status) status.textContent =
+            "Couldn’t send right now. Please email contact@identity.now.";
+          console.error("Inquiry submit failed:", err);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
