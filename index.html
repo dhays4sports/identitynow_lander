@@ -67,6 +67,15 @@
       max-width: 54ch;
     }
 
+    /* Matches your SmartDevices vibe: restrained, uppercase system, soft gray */
+.subhead-2{
+  margin-top:12px;
+  font-size:14px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:rgba(0,0,0,.55);
+}
+
     .note{
       margin-top:20px;
       color:var(--muted);
@@ -128,6 +137,28 @@
       line-height: 1.75;
     }
 
+    /* “Institutional” callout that still feels like your lander system */
+.acq-callout{
+  margin:48px auto 0;
+  max-width:760px;
+  text-align:center;
+}
+.acq-kicker{
+  font-size:12px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:rgba(0,0,0,.55);
+}
+.acq-copy{
+  margin-top:14px;
+  font-size:16px;
+  line-height:1.8;
+  color:rgba(0,0,0,.78);
+}
+.acq-callout .btn{
+  margin-top:22px;
+}
+    
     .section ul{
       margin: 0;
       padding-left: 18px;
@@ -184,6 +215,9 @@
       margin: 0 auto;
       max-width: 520px;
     }
+
+    /* Make sure the jump lands cleanly (esp. if you add a sticky header later) */
+#inquiry{ scroll-margin-top: 24px; }
 
     .fields{
       display:grid;
@@ -256,10 +290,11 @@
 <body>
   <div class="card">
     <h1>IDENTITY.NOW</h1>
-    <div class="sub">The global identity layer for agents, organizations, and systems.</div>
+    <<p class="subhead">The global identity layer for agents, organizations, and systems.</p>
+<p class="subhead subhead-2">Available for executive acquisition.</p>
 
-    <div class="note">Privately held. Discreetly offered.</div>
-    <div class="scarcity">A singular digital asset. One owner. Global scope.</div>
+    <div class="micro">PRIVATELY HELD. DISCREETLY OFFERED.</div>
+<div class="micro">A SINGULAR DIGITAL ASSET. ONE OWNER. AVAILABLE FOR ACQUISITION.</div>
 
     <div class="body">
       <p>As AI agents, autonomous services, and digital organizations proliferate, identity becomes the root layer for trust, permissions, and accountability.</p>
@@ -267,6 +302,14 @@
     </div>
 
     <div class="divider"></div>
+
+      <div class="acq-callout">
+  <div class="acq-kicker">Executive Acquisition</div>
+  <div class="acq-copy">
+    identity.now is privately held and available for strategic acquisition. Qualified inquiries only.
+  </div>
+  <a class="btn btn-primary" href="#inquiry">Request Executive Brief</a>
+</div>
 
     <div class="section-label">Control Layer Overview</div>
 
@@ -304,7 +347,8 @@
 
     <!-- Inquiry Panel -->
     <div class="form-panel">
-      <div class="form-title">Stewardship &amp; acquisition inquiries only.</div>
+      <section id="inquiry" class="inquiry-section">
+  <div class="panel-title">EXECUTIVE ACQUISITION INQUIRIES ONLY.</div>
       <div class="form-divider"></div>
 
       <form id="inquiry-form" class="inquiry" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
