@@ -67,15 +67,16 @@
       max-width: 54ch;
     }
 
-    /* Matches your SmartDevices vibe: restrained, uppercase system, soft gray */
-.subhead-2{
-  margin-top:12px;
-  font-size:14px;
-  letter-spacing:0.12em;
-  text-transform:uppercase;
-  color:rgba(0,0,0,.55);
-}
+    /* New acquisition line under the subhead */
+    .subhead-2{
+      margin-top:12px;
+      font-size:14px;
+      letter-spacing:0.12em;
+      text-transform:uppercase;
+      color:rgba(0,0,0,.55);
+    }
 
+    /* Micro lines */
     .note{
       margin-top:20px;
       color:var(--muted);
@@ -83,7 +84,6 @@
       text-transform:uppercase;
       font-size:12px;
     }
-
     .scarcity{
       margin-top:20px;
       color: var(--muted2);
@@ -107,6 +107,43 @@
       margin: 34px auto;
       background: var(--line);
     }
+
+    /* “Institutional” callout */
+    .acq-callout{
+      margin: 0 auto 30px;
+      max-width:760px;
+      text-align:center;
+    }
+    .acq-kicker{
+      font-size:12px;
+      letter-spacing:0.18em;
+      text-transform:uppercase;
+      color:rgba(0,0,0,.55);
+    }
+    .acq-copy{
+      margin-top:14px;
+      font-size:16px;
+      line-height:1.8;
+      color:rgba(0,0,0,.78);
+    }
+
+    /* Button system (anchor + button share same look) */
+    .btn{
+      display:inline-block;
+      margin-top:22px;
+      padding: 12px 16px;
+      min-width: 260px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,15,16,0.16);
+      background: var(--ink);
+      color:#fff;
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-decoration:none;
+      cursor:pointer;
+      box-shadow: 0 10px 26px rgba(15,15,16,0.06);
+    }
+    .btn:hover{ opacity: 0.92; }
 
     .section-label{
       margin-top: 0;
@@ -137,30 +174,8 @@
       line-height: 1.75;
     }
 
-    /* “Institutional” callout that still feels like your lander system */
-.acq-callout{
-  margin:48px auto 0;
-  max-width:760px;
-  text-align:center;
-}
-.acq-kicker{
-  font-size:12px;
-  letter-spacing:0.18em;
-  text-transform:uppercase;
-  color:rgba(0,0,0,.55);
-}
-.acq-copy{
-  margin-top:14px;
-  font-size:16px;
-  line-height:1.8;
-  color:rgba(0,0,0,.78);
-}
-.acq-callout .btn{
-  margin-top:22px;
-}
-    
     .section ul{
-      margin: 0;
+      margin: 0 0 18px 0;
       padding-left: 18px;
       color: var(--ink);
       font-size: 15px;
@@ -216,8 +231,8 @@
       max-width: 520px;
     }
 
-    /* Make sure the jump lands cleanly (esp. if you add a sticky header later) */
-#inquiry{ scroll-margin-top: 24px; }
+    /* Jump target */
+    #inquiry{ scroll-margin-top: 24px; }
 
     .fields{
       display:grid;
@@ -283,6 +298,7 @@
       .note, .scarcity, .section-label{ letter-spacing: .12em; }
       .form-panel{ padding: 22px 18px 20px; border-radius: 14px; }
       .section{ text-align: left; }
+      .btn{ min-width: 0; width: 100%; }
     }
   </style>
 </head>
@@ -290,11 +306,12 @@
 <body>
   <div class="card">
     <h1>IDENTITY.NOW</h1>
-    <<p class="subhead">The global identity layer for agents, organizations, and systems.</p>
-<p class="subhead subhead-2">Available for executive acquisition.</p>
 
-    <div class="micro">PRIVATELY HELD. DISCREETLY OFFERED.</div>
-<div class="micro">A SINGULAR DIGITAL ASSET. ONE OWNER. AVAILABLE FOR ACQUISITION.</div>
+    <p class="sub">The global identity layer for agents, organizations, and systems.</p>
+    <p class="subhead-2">Available for executive acquisition.</p>
+
+    <div class="note">PRIVATELY HELD. DISCREETLY OFFERED.</div>
+    <div class="scarcity">A SINGULAR DIGITAL ASSET. ONE OWNER. AVAILABLE FOR ACQUISITION.</div>
 
     <div class="body">
       <p>As AI agents, autonomous services, and digital organizations proliferate, identity becomes the root layer for trust, permissions, and accountability.</p>
@@ -303,13 +320,13 @@
 
     <div class="divider"></div>
 
-      <div class="acq-callout">
-  <div class="acq-kicker">Executive Acquisition</div>
-  <div class="acq-copy">
-    identity.now is privately held and available for strategic acquisition. Qualified inquiries only.
-  </div>
-  <a class="btn btn-primary" href="#inquiry">Request Executive Brief</a>
-</div>
+    <div class="acq-callout">
+      <div class="acq-kicker">Executive Acquisition</div>
+      <div class="acq-copy">
+        identity.now is privately held and available for strategic acquisition. Qualified inquiries only.
+      </div>
+      <a class="btn" href="#inquiry">Request Executive Brief</a>
+    </div>
 
     <div class="section-label">Control Layer Overview</div>
 
@@ -340,15 +357,13 @@
     </div>
 
     <div class="resource-links">
-      <!-- Optional: create these later -->
       <a href="/strategy.html">Strategic Use Cases →</a>
       <a href="/valuation.html">Valuation Framework →</a>
     </div>
 
     <!-- Inquiry Panel -->
-    <div class="form-panel">
-      <section id="inquiry" class="inquiry-section">
-  <div class="panel-title">EXECUTIVE ACQUISITION INQUIRIES ONLY.</div>
+    <section id="inquiry" class="form-panel">
+      <div class="form-title">EXECUTIVE ACQUISITION INQUIRIES ONLY.</div>
       <div class="form-divider"></div>
 
       <form id="inquiry-form" class="inquiry" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
@@ -367,7 +382,7 @@
         <div class="status"></div>
         <div class="formnote">Qualified inquiries only. Please include intended use.</div>
       </form>
-    </div>
+    </section>
 
     <footer>
       <div><strong>Inquiries</strong></div>
@@ -399,7 +414,7 @@
           if (status) status.textContent = "Sent. Redirecting…";
           form.reset();
 
-          // If you want JS redirect (optional):
+          // If you want JS redirect instead of Formspree _next:
           // window.location.href = "https://identity.now/thanks.html";
         } catch (err) {
           if (status) status.textContent =
@@ -409,6 +424,5 @@
       });
     })();
   </script>
-
 </body>
 </html>
