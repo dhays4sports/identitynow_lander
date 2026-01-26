@@ -1,428 +1,218 @@
+<!-- =========================================================
+IDENTITY.NOW — index.html
+========================================================= -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>IDENTITY.NOW</title>
-  <meta name="description" content="IDENTITY.NOW — The global identity layer for agents, organizations, and systems. Privately held. Discreetly offered." />
+  <meta name="description" content="The immediate namespace for digital identity and trust infrastructure." />
   <meta name="robots" content="index,follow" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <meta property="og:title" content="IDENTITY.NOW" />
-  <meta property="og:description" content="The global identity layer for agents, organizations, and systems. Privately held. Discreetly offered." />
+  <!-- OG -->
   <meta property="og:type" content="website" />
+  <meta property="og:title" content="IDENTITY.NOW" />
+  <meta property="og:description" content="The immediate namespace for digital identity and trust infrastructure." />
   <meta property="og:url" content="https://identity.now/" />
+  <meta property="og:image" content="https://identity.now/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <style>
-    /* === IDENTITY.NOW — matches SmartDevices.com system === */
-    :root{
-      --ink: #0f0f10;
-      --muted: #5a5a5f;
-      --muted2: rgba(15,15,16,0.45);
-      --line: rgba(15,15,16,0.12);
-      --panel: rgba(15,15,16,0.02);
-      --panelLine: rgba(15,15,16,0.08);
-      --shadow: 0 10px 28px rgba(15,15,16,0.04);
-      --radius: 20px;
-      --radiusSm: 12px;
-      --track: .14em;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { width: 100%; overflow-x: hidden; }
-
+    *, *::before, *::after{ box-sizing:border-box; }
+    html, body{ width:100%; overflow-x:hidden; }
     body{
       margin:0;
       background:#ffffff;
-      color:var(--ink);
+      color:#0f0f10;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
       min-height:100vh;
       text-align:center;
       padding:40px;
-
       display:flex;
       justify-content:center;
       align-items:flex-start;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
-    .card{
-      width:100%;
-      max-width: 860px;
-      margin: auto 0;
-    }
+    .card{ width:100%; max-width:860px; margin:auto 0; }
 
     h1{
       width:100%;
-      font-size: clamp(32px, 8vw, 56px);
-      letter-spacing: .06em;
-      margin: 0 auto 18px auto;
-      line-height: 1;
+      font-size: clamp(30px, 7.5vw, 54px);
+      letter-spacing:.06em;
+      margin: 0 auto 20px auto;
+      line-height:1;
       white-space: nowrap;
       text-align:center;
     }
 
     .sub{
       font-size:18px;
-      line-height:1.6;
-      margin: 0 auto;
-      max-width: 54ch;
+      line-height:1.55;
+      margin: 0;
+      font-weight: 600;
     }
 
-    /* New acquisition line under the subhead */
-    .subhead-2{
-      margin-top:12px;
-      font-size:14px;
-      letter-spacing:0.12em;
+    .microstack{
+      margin-top: 14px;
+      color:#5a5a5f;
+      letter-spacing:.14em;
       text-transform:uppercase;
-      color:rgba(0,0,0,.55);
+      font-size:12px;
+      line-height: 1.8;
     }
 
-    /* Micro lines */
-    .note{
-      margin-top:20px;
-      color:var(--muted);
-      letter-spacing: var(--track);
-      text-transform:uppercase;
-      font-size:12px;
-    }
-    .scarcity{
-      margin-top:20px;
-      color: var(--muted2);
-      letter-spacing: var(--track);
-      text-transform:uppercase;
-      font-size:12px;
+    .divider{
+      width:60%;
+      max-width:420px;
+      height:1px;
+      margin: 26px auto;
+      background: rgba(15,15,16,0.12);
     }
 
     .body{
-      margin-top:32px;
+      margin-top: 26px;
       font-size:16px;
-      line-height:1.8;
-    }
-    .body p{ margin: 0 0 14px 0; }
-    .body p:last-child{ margin-bottom: 0; }
-
-    .divider{
-      width: 60%;
-      max-width: 420px;
-      height: 1px;
-      margin: 34px auto;
-      background: var(--line);
-    }
-
-    /* “Institutional” callout */
-    .acq-callout{
-      margin: 0 auto 30px;
-      max-width:760px;
+      line-height:1.72;
+      max-width: 760px;
+      margin-left:auto;
+      margin-right:auto;
       text-align:center;
     }
-    .acq-kicker{
-      font-size:12px;
-      letter-spacing:0.18em;
-      text-transform:uppercase;
-      color:rgba(0,0,0,.55);
-    }
-    .acq-copy{
-      margin-top:14px;
-      font-size:16px;
-      line-height:1.8;
-      color:rgba(0,0,0,.78);
-    }
+    .body p{ margin:0 0 14px 0; color: rgba(15,15,16,0.82); }
+    .body p strong{ color:#0f0f10; }
 
-    /* Button system (anchor + button share same look) */
-    .btn{
-      display:inline-block;
-      margin-top:22px;
-      padding: 12px 16px;
-      min-width: 260px;
-      border-radius: 12px;
-      border: 1px solid rgba(15,15,16,0.16);
-      background: var(--ink);
-      color:#fff;
-      font-weight: 600;
-      letter-spacing: .02em;
-      text-decoration:none;
-      cursor:pointer;
-      box-shadow: 0 10px 26px rgba(15,15,16,0.06);
-    }
-    .btn:hover{ opacity: 0.92; }
-
-    .section-label{
-      margin-top: 0;
-      color:var(--muted);
-      letter-spacing: var(--track);
-      text-transform:uppercase;
-      font-size:12px;
-    }
-
-    .section{
-      margin-top: 18px;
-      text-align: left;
-    }
-
-    .section h2{
+    .label{
       margin: 0 0 10px 0;
-      font-size: 14px;
-      font-weight: 650;
-      letter-spacing: .02em;
-      color: var(--ink);
-      text-transform: none;
+      color:#5a5a5f;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      font-size:12px;
+      text-align:center;
     }
 
-    .section p{
-      margin: 0 0 14px 0;
-      color: var(--ink);
+    .rationale{
+      margin-top: 18px;
       font-size: 15px;
       line-height: 1.75;
+      color:#0f0f10;
+      text-align:left;
+      max-width: 720px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .rationale ul{ margin:0; padding-left: 18px; }
+    .rationale li{ margin:0 0 10px 0; color: rgba(15,15,16,0.82); }
+    .rationale li:last-child{ margin-bottom:0; }
+
+    /* Representation footer */
+    .asset-footer{
+      margin-top: 50px;
+      text-align:center;
+      font-size:13px;
+      line-height:1.7;
+      color:#5a5a5f;
+    }
+    .footer-contact{ margin-bottom: 8px; }
+    .footer-contact a{ color:inherit; text-decoration:none; }
+    .footer-contact a:hover{ text-decoration:underline; }
+
+    .footer-rep{
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      margin-top: 8px;
+      margin-bottom: 4px;
+      color: rgba(15,15,16,0.55);
+    }
+    .footer-rep a{ color:inherit; text-decoration:none; }
+    .footer-rep a:hover{ text-decoration:underline; }
+
+    .footer-rep .rep-brand{
+      font-weight: 600;
+      color: rgba(15,15,16,0.75);
+      letter-spacing: .12em;
     }
 
-    .section ul{
-      margin: 0 0 18px 0;
-      padding-left: 18px;
-      color: var(--ink);
-      font-size: 15px;
-      line-height: 1.75;
-    }
-
-    /* Resources row (optional) */
-    .resource-links{
-      margin-top: 22px;
-      display:flex;
-      justify-content:center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-    .resource-links a{
-      font-size: 13px;
-      letter-spacing: var(--track);
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .resource-links a:hover{ text-decoration: underline; }
-
-    /* Form panel container */
-    .form-panel{
-      margin-top: 26px;
-      padding: 22px 24px 24px;
-      border-radius: var(--radius);
-      background: var(--panel);
-      border: 1px solid var(--panelLine);
-      box-shadow: var(--shadow);
-    }
-
-    .form-title{
-      margin: 0 0 12px 0;
-      color:var(--muted);
+    .footer-qualifier{
+      font-size:12px;
       letter-spacing:.12em;
       text-transform:uppercase;
-      font-size:12px;
+      color: rgba(15,15,16,0.45);
     }
 
-    .form-divider{
-      width: 46%;
-      max-width: 260px;
-      height: 1px;
-      margin: 14px auto 18px;
-      background: rgba(15,15,16,0.10);
-    }
-
-    /* Inquiry form */
-    .inquiry{
-      margin: 0 auto;
-      max-width: 520px;
-    }
-
-    /* Jump target */
-    #inquiry{ scroll-margin-top: 24px; }
-
-    .fields{
-      display:grid;
-      gap: 10px;
-    }
-
-    .inquiry input,
-    .inquiry textarea{
-      width:100%;
-      border: 1px solid rgba(15,15,16,0.12);
-      background:#fff;
-      color:var(--ink);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font: inherit;
-      font-size: 14px;
-      outline:none;
-    }
-
-    .inquiry textarea{
-      resize: vertical;
-      min-height: 120px;
-    }
-
-    .inquiry input:focus,
-    .inquiry textarea:focus{
-      border-color: rgba(15,15,16,0.28);
-    }
-
-    .inquiry button{
-      margin-top: 12px;
-      width:100%;
-      border: 1px solid rgba(15,15,16,0.16);
-      background: var(--ink);
-      color:#fff;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-weight: 600;
-      letter-spacing: .02em;
-      cursor:pointer;
-    }
-    .inquiry button:hover{ opacity: 0.92; }
-
-    .status, .formnote{
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    footer{
-      margin-top: 50px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    a{ color: var(--muted); text-decoration:none; }
-
-    /* Mobile polish */
     @media (max-width: 480px){
-      body{ padding: 22px; }
+      body{ padding:22px; }
+      h1{ white-space: normal; }
       .sub{ font-size:16px; }
       .body{ font-size:15px; }
-      .note, .scarcity, .section-label{ letter-spacing: .12em; }
-      .form-panel{ padding: 22px 18px 20px; border-radius: 14px; }
-      .section{ text-align: left; }
-      .btn{ min-width: 0; width: 100%; }
+      .microstack{ letter-spacing:.12em; }
+      .rationale{ font-size:14.5px; }
     }
   </style>
 </head>
 
 <body>
-  <div class="card">
+  <main class="card" role="main" aria-label="IDENTITY.NOW offering page">
     <h1>IDENTITY.NOW</h1>
+    <p class="sub">The immediate namespace for digital identity and trust infrastructure.</p>
 
-    <p class="sub">The global identity layer for agents, organizations, and systems.</p>
-    <p class="subhead-2">Available for executive acquisition.</p>
-
-    <div class="note">PRIVATELY HELD. DISCREETLY OFFERED.</div>
-    <div class="scarcity">A SINGULAR DIGITAL ASSET. ONE OWNER. AVAILABLE FOR ACQUISITION.</div>
-
-    <div class="body">
-      <p>As AI agents, autonomous services, and digital organizations proliferate, identity becomes the root layer for trust, permissions, and accountability.</p>
-      <p>This is the canonical namespace for that layer.</p>
+    <div class="microstack" aria-label="Offering descriptors">
+      PRIVATELY HELD · DISCREETLY OFFERED<br/>
+      ONE OWNER · GLOBAL COUNTERPARTIES
     </div>
 
-    <div class="divider"></div>
+    <div class="divider" role="separator" aria-hidden="true"></div>
 
-    <div class="acq-callout">
-      <div class="acq-kicker">Executive Acquisition</div>
-      <div class="acq-copy">
-        identity.now is privately held and available for strategic acquisition. Qualified inquiries only.
-      </div>
-      <a class="btn" href="#inquiry">Request Executive Brief</a>
-    </div>
-
-    <div class="section-label">Control Layer Overview</div>
-
-    <div class="section">
-      <h2>Overview</h2>
-      <p>Identity.now is the category-defining digital asset for the emerging global identity stack — spanning agent identity, organizational identity, credential systems, verification networks, and interoperability standards.</p>
-
-      <h2>Strategic Rationale</h2>
-      <p>As hardware becomes software-defined and agents become autonomous, identity becomes programmable. Identity.now functions as a canonical root namespace and front door for identity infrastructure.</p>
-
-      <h2>Use Case Spectrum</h2>
-      <ul>
-        <li>Agent identity networks</li>
-        <li>Enterprise IAM / authorization frameworks</li>
-        <li>Credential issuance &amp; verification platforms</li>
-        <li>Trust registries and discovery directories</li>
-        <li>Protocol and service identity resolution</li>
-      </ul>
-
-      <h2>Asset Characteristics</h2>
-      <ul>
-        <li>Single-owner global digital real estate</li>
-        <li>Category-defining naming rights</li>
-        <li>Zero-substitution identity anchor</li>
-        <li>Permanent scarcity and expansion surface</li>
-        <li>Standards gravity and network effects potential</li>
-      </ul>
-    </div>
-
-    <div class="resource-links">
-      <a href="/strategy.html">Strategic Use Cases →</a>
-      <a href="/valuation.html">Valuation Framework →</a>
-    </div>
-
-    <!-- Inquiry Panel -->
-    <section id="inquiry" class="form-panel">
-      <div class="form-title">EXECUTIVE ACQUISITION INQUIRIES ONLY.</div>
-      <div class="form-divider"></div>
-
-      <form id="inquiry-form" class="inquiry" action="https://formspree.io/f/xjggddra" method="POST">
-        <div class="fields">
-          <input name="name" required placeholder="Full name" />
-          <input name="company" required placeholder="Organization" />
-          <input name="email" type="email" required placeholder="Email" />
-          <textarea name="message" required placeholder="Intended use / governance model"></textarea>
-        </div>
-
-        <input type="hidden" name="_subject" value="Identity.now Acquisition Inquiry" />
-        <input type="hidden" name="_next" value="https://identity.now/thanks.html" />
-        <input type="text" name="_gotcha" style="display:none" />
-
-        <button type="submit">Request Executive Brief</button>
-        <div class="status"></div>
-        <div class="formnote">Qualified inquiries only. Please include intended use.</div>
-      </form>
+    <section class="body" aria-label="Narrative">
+      <p>
+        Digital identity underpins payments, access, compliance, AI agents, governance, and cross-border systems.
+      </p>
+      <p>
+        Identity.now occupies a rare position at the intersection of <strong>identity as infrastructure</strong> and
+        <strong>immediacy as expectation</strong>.
+      </p>
+      <p>
+        <strong>Identity.now is a category-defining identity asset for modern systems.</strong> Platform optional — the asset is the name itself.
+      </p>
     </section>
 
-    <footer>
-      <div><strong>Inquiries</strong></div>
-      <div><a href="mailto:contact@identity.now">contact@identity.now</a></div>
-      <div>Confidential process · Qualified buyers only.</div>
+    <div class="divider" role="separator" aria-hidden="true"></div>
+
+    <section aria-label="Stewardship opportunity">
+      <p class="label">STEWARDERSHIP OPPORTUNITY</p>
+      <div class="body" style="margin-top:0;">
+        <p>Only one organization will control the “identity, now” namespace at the root level.</p>
+      </div>
+    </section>
+
+    <div class="divider" role="separator" aria-hidden="true"></div>
+
+    <section class="rationale" aria-label="Strategic acquisition rationale">
+      <p class="label">STRATEGIC ACQUISITION RATIONALE</p>
+      <ul>
+        <li><strong>For payments & fintech:</strong> trust primitives at the core of transaction systems.</li>
+        <li><strong>For AI & agent platforms:</strong> identity as the foundation for delegation and autonomy.</li>
+        <li><strong>For compliance & access control:</strong> immediacy paired with authority.</li>
+        <li><strong>For infrastructure builders:</strong> a future-proof identity layer with temporal relevance.</li>
+      </ul>
+    </section>
+
+    <footer class="asset-footer" role="contentinfo" aria-label="Representation footer">
+      <div class="footer-contact">
+        Acquisition inquiries: <a href="mailto:contact@assetsnow.com">contact@assetsnow.com</a>
+      </div>
+      <div class="footer-rep">
+        Representation via <a class="rep-brand" href="https://assetsnow.com" rel="noopener">ASSETSNOW</a>
+      </div>
+      <div class="footer-qualifier">Qualified buyers only.</div>
     </footer>
-  </div>
-
-  <script>
-    (function () {
-      const form = document.getElementById("inquiry-form");
-      if (!form) return;
-
-      const status = form.querySelector(".status");
-
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (status) status.textContent = "Sending…";
-
-        try {
-          const res = await fetch(form.action, {
-            method: "POST",
-            body: new FormData(form),
-            headers: { "Accept": "application/json" }
-          });
-
-          if (!res.ok) throw new Error("Bad response");
-
-          if (status) status.textContent = "Sent. Redirecting…";
-          form.reset();
-
-          // If you want JS redirect instead of Formspree _next:
-          // window.location.href = "https://identity.now/thanks.html";
-        } catch (err) {
-          if (status) status.textContent =
-            "Couldn’t send right now. Please email contact@identity.now.";
-          console.error("Inquiry submit failed:", err);
-        }
-      });
-    })();
-  </script>
+  </main>
 </body>
 </html>
