@@ -1,225 +1,633 @@
-<!-- =========================================================
-IDENTITY.NOW — index.html
-========================================================= -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>IDENTITY.NOW</title>
-  <meta name="description" content="The immediate namespace for digital identity and trust infrastructure." />
-  <meta name="robots" content="index,follow" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <!-- OG -->
+  <title>IDENTITY.NOW — Identity & Trust Infrastructure Namespace</title>
+  <meta name="description" content="identity.now is a root namespace for digital identity, access, and trust infrastructure. Privately held and discreetly offered." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://identity.now/" />
+
   <meta property="og:type" content="website" />
   <meta property="og:title" content="IDENTITY.NOW" />
-  <meta property="og:description" content="The immediate namespace for digital identity and trust infrastructure." />
+  <meta property="og:description" content="Root namespace for identity, access, and trust infrastructure. Privately held. Confidential acquisition inquiries only." />
   <meta property="og:url" content="https://identity.now/" />
-  <meta property="og:image" content="https://identity.now/og.png" />
+  <meta property="og:image" content="https://identity.now/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IDENTITY.NOW" />
+  <meta name="twitter:description" content="Root namespace for identity, access, and trust infrastructure." />
+  <meta name="twitter:image" content="https://identity.now/og-image.png" />
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://assetsnow.com/#organization",
+        "name": "AssetsNow",
+        "url": "https://assetsnow.com/",
+        "email": "mailto:contact@assetsnow.com"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://identity.now/#website",
+        "url": "https://identity.now/",
+        "name": "identity.now",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://assetsnow.com/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://identity.now/#webpage",
+        "url": "https://identity.now/",
+        "name": "identity.now — Identity & Trust Infrastructure Namespace",
+        "description": "identity.now is a root namespace for digital identity, access, and trust infrastructure. Privately held and discreetly offered.",
+        "isPartOf": { "@id": "https://identity.now/#website" },
+        "about": { "@id": "https://identity.now/#brand" },
+        "primaryImageOfPage": { "@id": "https://identity.now/#primaryimage" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://identity.now/#primaryimage",
+        "url": "https://identity.now/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      {
+        "@type": "Brand",
+        "@id": "https://identity.now/#brand",
+        "name": "identity.now",
+        "url": "https://identity.now/",
+        "description": "Root namespace for identity, access, and trust infrastructure.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://identity.now/brand-mark.png",
+          "width": 512,
+          "height": 512
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Same canonical CSS as SmartDevices (copy/paste from your canonical template) -->
   <style>
-    *, *::before, *::after{ box-sizing:border-box; }
-    html, body{ width:100%; overflow-x:hidden; }
-    body{
-      margin:0;
-      background:#ffffff;
-      color:#0f0f10;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
-      min-height:100vh;
-      text-align:center;
-      padding:40px;
-      display:flex;
-      justify-content:center;
-      align-items:flex-start;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
-    }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; overflow-x: hidden; }
 
-    .card{ width:100%; max-width:860px; margin:auto 0; }
+  body{
+    margin:0;
+    background:#ffffff;
+    color:#0f0f10;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    min-height:100vh;
+    text-align:center;
+    padding:40px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
 
-    h1{
-      width:100%;
-      font-size: clamp(30px, 7.5vw, 54px);
-      letter-spacing:.06em;
-      margin: 0 auto 20px auto;
-      line-height:1;
-      white-space: nowrap;
-      text-align:center;
-    }
+  .card{ width: 100%; max-width: 860px; margin: auto 0; }
 
-    .sub{
-      font-size:18px;
-      line-height:1.55;
-      margin: 0;
-      font-weight: 600;
-    }
+  h1{
+    width: 100%;
+    font-size: clamp(32px, 8vw, 56px);
+    letter-spacing: .06em;
+    margin: 0 auto 20px auto;
+    line-height: 1;
+    white-space: nowrap;
+    text-align: center;
+  }
 
-    .microstack{
-      margin-top: 14px;
-      color:#5a5a5f;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-      font-size:12px;
-      line-height: 1.8;
-    }
+  .sub{
+    font-size:18px;
+    line-height:1.55;
+    margin: 0;
+  }
 
-    .divider{
-      width:60%;
-      max-width:420px;
-      height:1px;
-      margin: 26px auto;
-      background: rgba(15,15,16,0.12);
-    }
+  .note{
+  margin-top:14px;
+  color:#5a5a5f;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-size:12px;
+}
 
-    .body{
-      margin-top: 26px;
-      font-size:16px;
-      line-height:1.72;
-      max-width: 760px;
-      margin-left:auto;
-      margin-right:auto;
-      text-align:center;
-    }
-    .body p{ margin:0 0 14px 0; color: rgba(15,15,16,0.82); }
-    .body p strong{ color:#0f0f10; }
+.steward{
+  margin-top:18px;
+  color:#5a5a5f;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-size:12px;
+}
 
-    .label{
-      margin: 0 0 10px 0;
-      color:#5a5a5f;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-      font-size:12px;
-      text-align:center;
-    }
+  .scarcity{
+    margin-top:12px;
+    color: rgba(15,15,16,0.45);
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:12px;
+  }
 
-    .rationale{
-      margin-top: 18px;
-      font-size: 15px;
-      line-height: 1.75;
-      color:#0f0f10;
-      text-align:left;
-      max-width: 720px;
-      margin-left:auto;
-      margin-right:auto;
-    }
-    .rationale ul{ margin:0; padding-left: 18px; }
-    .rationale li{ margin:0 0 10px 0; color: rgba(15,15,16,0.82); }
-    .rationale li:last-child{ margin-bottom:0; }
+  .resource-links{
+    margin-top: 22px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
 
-    /* Representation footer */
-    .asset-footer{
-      margin-top: 50px;
-      text-align:center;
-      font-size:13px;
-      line-height:1.7;
-      color:#5a5a5f;
-    }
-    .footer-contact{ margin-bottom: 8px; }
-    .footer-contact a{ color:inherit; text-decoration:none; }
-    .footer-contact a:hover{ text-decoration:underline; }
+  .resource-links a{
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #5a5a5f;
+    text-decoration: none;
+  }
 
-    .footer-rep{
-      font-size:12px;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-      margin-top: 8px;
-      margin-bottom: 4px;
-      color: rgba(15,15,16,0.55);
-    }
-    .footer-rep a{ color:inherit; text-decoration:none; }
-    .footer-rep a:hover{ text-decoration:underline; }
+  .resource-links a:hover{
+    text-decoration: underline;
+    opacity: 0.85;
+  }
 
-    .footer-rep .rep-brand{
-      font-weight: 600;
-      color: rgba(15,15,16,0.75);
-      letter-spacing: .12em;
-    }
+  .confidential-note{
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color:#5a5a5f;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    font-size:12px;
+  }
 
-    .footer-qualifier{
-      font-size:12px;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      color: rgba(15,15,16,0.45);
-    }
+  .form-divider{
+    width: 46%;
+    max-width: 260px;
+    height: 1px;
+    margin: 12px auto 16px;
+    background: rgba(15,15,16,0.16);
+  }
 
-    @media (max-width: 480px){
-      body{ padding:22px; }
-      h1{ white-space: normal; }
-      .sub{ font-size:16px; }
-      .body{ font-size:15px; }
-      .microstack{ letter-spacing:.12em; }
-      .rationale{ font-size:14.5px; }
+  .form-panel{
+    margin-top: 18px;
+    padding: 22px 24px 24px;
+    border-radius: 20px;
+    background: rgba(15,15,16,0.02);
+    border: 1px solid rgba(15,15,16,0.08);
+    box-shadow: 0 10px 28px rgba(15,15,16,0.04);
+  }
+
+  .form-title{
+    margin: 0 0 12px 0;
+    color:#5a5a5f;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    font-size:12px;
+  }
+
+  .body{
+    margin-top: 32px;
+    font-size: 16px;
+    line-height: 1.72;
+  }
+
+  .body p{ margin: 0 0 14px 0; }
+
+  /* Inquiry form */
+  .inquiry{
+    margin: 0 auto;
+    max-width: 520px;
+  }
+
+  .fields{ display: grid; gap: 10px; }
+
+  .inquiry input,
+  .inquiry textarea{
+    width: 100%;
+    border: 1px solid rgba(15,15,16,0.12);
+    background: #fff;
+    color: #0f0f10;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .inquiry textarea{ resize: vertical; min-height: 120px; }
+
+  /* FIX #2: stronger, accessible focus */
+  .inquiry input:focus,
+  .inquiry textarea:focus{
+    border-color: rgba(15,15,16,0.28);
+    box-shadow: 0 0 0 3px rgba(15,15,16,0.10);
+  }
+  .inquiry input:focus-visible,
+  .inquiry textarea:focus-visible,
+  .inquiry button:focus-visible{
+    outline: 2px solid rgba(15,15,16,0.55);
+    outline-offset: 2px;
+  }
+
+  .inquiry button{
+    margin-top: 12px;
+    width: 100%;
+    border: 1px solid rgba(15,15,16,0.16);
+    background: #0f0f10;
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor:pointer;
+  }
+
+  .inquiry button:hover{ opacity: 0.92; }
+
+    .divider--soft{
+  width: 56%;
+  max-width: 380px;
+  height: 1px;
+  margin: 22px auto;
+  background: rgba(15,15,16,0.10);
+}
+
+  .formnote, .status{
+    margin-top: 10px;
+    color: #5a5a5f;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  /* Buyer-framed rationale */
+  .rationale{
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.75;
+    color:#0f0f10;
+    text-align: left;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .rationale .label{
+    margin: 0 0 10px 0;
+    color:#5a5a5f;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:12px;
+    text-align:center;
+  }
+  .rationale ul{
+    margin: 0;
+    padding-left: 18px;
+  }
+  .rationale li{
+    margin: 0 0 10px 0;
+    color: rgba(15,15,16,0.82);
+  }
+  .rationale li:last-child{ margin-bottom: 0; }
+
+    /* Process strip */
+.process{
+  margin: 22px auto;
+  max-width: 860px;
+  padding: 16px 18px 14px;
+  border-radius: var(--desk-radius);
+  background: var(--desk-panel);
+  border: 1px solid var(--desk-panelLine);
+  box-shadow: var(--desk-shadow);
+  text-align: center;
+}
+
+.process-title{
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  letter-spacing: var(--desk-track);
+  text-transform: uppercase;
+  color: var(--desk-muted);
+}
+
+.process-steps{
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.process-steps li{
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--desk-line);
+  background: rgba(255,255,255,0.72);
+}
+
+.step-k{
+  font-size: 11px;
+  letter-spacing: var(--desk-track);
+  text-transform: uppercase;
+  color: var(--desk-muted2);
+}
+
+.step-t{
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: #0f0f10;
+  font-weight: 650;
+}
+
+.process-note{
+  margin: 12px auto 0;
+  max-width: 72ch;
+  font-size: 12px;
+  line-height: 1.75;
+  letter-spacing: var(--desk-track);
+  text-transform: uppercase;
+  color: var(--desk-muted3);
+}
+
+  /* Footer consistency */
+.asset-footer{
+  margin-top: 46px;
+  padding-top: 18px;
+  border-top: 1px solid var(--desk-line);
+  text-align:center;
+  font-size:12px;
+  color: rgba(15,15,16,0.56);
+  line-height:1.75;
+  letter-spacing: .02em;
+}
+
+.footer-contact{ margin-bottom: 8px; }
+.footer-contact a{ color:inherit; text-decoration:none; }
+.footer-contact a:hover{ text-decoration:underline; }
+
+.footer-rep{
+  font-size:12px;
+  letter-spacing: var(--desk-track);
+  text-transform:uppercase;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  color: rgba(15,15,16,0.55);
+}
+.footer-rep a{ color:inherit; text-decoration:none; }
+.footer-rep a:hover{ text-decoration:underline; }
+
+.footer-rep .rep-brand{
+  font-weight: 650;
+  color: rgba(15,15,16,0.75);
+  letter-spacing: .12em;
+}
+
+.footer-qualifier{
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color: rgba(15,15,16,0.45);
+}
+
+    :root{
+  --desk-line: rgba(15,15,16,0.12);
+  --desk-panel: rgba(15,15,16,0.02);
+  --desk-panelLine: rgba(15,15,16,0.08);
+  --desk-shadow: none; /* crisp, desk-like */
+  --desk-radius: 14px;
+  --desk-track: .14em;
+  --desk-muted: rgba(15,15,16,0.62);
+  --desk-muted2: rgba(15,15,16,0.45);
+  --desk-muted3: rgba(15,15,16,0.52);
+}
+
+    /* Dark mode */
+@media (prefers-color-scheme: dark){
+  :root{
+    --desk-line: rgba(245,245,247,0.14);
+    --desk-panel: rgba(245,245,247,0.04);
+    --desk-panelLine: rgba(245,245,247,0.10);
+    --desk-muted: rgba(245,245,247,0.70);
+    --desk-muted2: rgba(245,245,247,0.52);
+    --desk-muted3: rgba(245,245,247,0.60);
+  }
+  .process-steps li{
+    background: rgba(255,255,255,0.06);
+    border-color: var(--desk-line);
+  }
+  .step-t{ color: rgba(245,245,247,0.92); }
+  .asset-footer{
+    border-top-color: var(--desk-line);
+    color: rgba(245,245,247,0.62);
+  }
+  .footer-rep{ color: rgba(245,245,247,0.60); }
+  .footer-rep .rep-brand{ color: rgba(245,245,247,0.80); }
+  .footer-qualifier{ color: rgba(245,245,247,0.52); }
+}
+
+  /* FIX #1: clean, non-nested mobile blocks (and all braces closed) */
+  @media (max-width: 480px){
+    body{ padding: 22px; }
+    h1{ white-space: normal; }
+    .sub{ font-size:16px; }
+    .body{ font-size:15px; }
+    .note, .scarcity, .steward{ letter-spacing:.12em; }
+    .rationale{ font-size:14.5px; }
+    .resource-links a{ letter-spacing: .16em; }
+    .asset-footer{ margin-top: 42px; }
+
+    .form-panel{
+      padding: 22px 18px 20px;
+      border-radius: 14px;
     }
-  </style>
+  }
+</style>
 </head>
 
 <body>
-  <main class="card" role="main" aria-label="IDENTITY.NOW offering page">
+  <div class="card">
     <h1>IDENTITY.NOW</h1>
-    <p class="sub">The immediate namespace for digital identity and trust infrastructure.</p>
 
-    <div class="microstack" aria-label="Offering descriptors">
-      PRIVATELY HELD · DISCREETLY OFFERED<br/>
-      ONE OWNER · GLOBAL COUNTERPARTIES
+    <h2 class="sub">
+      The root namespace for identity, access, and trust infrastructure.
+    </h2>
+
+    <div class="note">PRIVATELY HELD · DISCREETLY OFFERED</div>
+    <div class="scarcity">ONE OWNER · QUALIFIED COUNTERPARTIES</div>
+
+    <div class="body">
+      <p>
+        Identity is the prerequisite layer for modern systems: authentication, access control, compliance,
+        verification, and interoperability across platforms and institutions.
+      </p>
+      <p>
+        <strong>identity.now is a rare infrastructure-grade namespace aligned with trust and access.</strong>
+        The asset is the identity layer.
+      </p>
     </div>
 
-    <div class="divider" role="separator" aria-hidden="true"></div>
+    <div class="divider--soft"></div>
 
-    <section class="body" aria-label="Narrative">
-      <p>
-        Digital identity underpins payments, access, compliance, AI agents, governance, and cross-border systems.
-      </p>
-      <p>
-        Identity.now occupies a rare position at the intersection of <strong>identity as infrastructure</strong> and
-        <strong>immediacy as expectation</strong>.
-      </p>
-      <p>
-        <strong>Identity.now is a category-defining identity asset for modern systems.</strong> Platform optional — the asset is the name itself.
-      </p>
-    </section>
+    <div class="steward">Stewardship Opportunity</div>
+    <p>This asset is held by one owner and will transfer to a single long-term steward.</p>
 
-    <div class="divider" role="separator" aria-hidden="true"></div>
-
-    <section aria-label="Stewardship opportunity">
-      <p class="label">STEWARDSHIP OPPORTUNITY</p>
-      <div class="body" style="margin-top:0;">
-        <p>Only one organization will control the “identity, now” namespace at the root level.</p>
-      </div>
-    </section>
-
-    <div class="divider" role="separator" aria-hidden="true"></div>
-
-    <section class="rationale" aria-label="Strategic acquisition rationale">
-      <p class="label">STRATEGIC ACQUISITION RATIONALE</p>
+    <div class="rationale">
+      <div class="label">Strategic Acquisition Rationale</div>
       <ul>
-        <li><strong>For payments & fintech:</strong> trust primitives at the core of transaction systems.</li>
-        <li><strong>For AI & agent platforms:</strong> identity as the foundation for delegation and autonomy.</li>
-        <li><strong>For compliance & access control:</strong> immediacy paired with authority.</li>
-        <li><strong>For infrastructure builders:</strong> a future-proof identity layer with temporal relevance.</li>
+        <li><strong>For identity platforms:</strong> canonical namespace for identity, access, and verification products.</li>
+        <li><strong>For regulated infrastructure:</strong> credible positioning for compliance, trust, and risk systems.</li>
+        <li><strong>For ecosystem builders:</strong> neutral identity layer spanning users, agents, and organizations.</li>
       </ul>
+    </div>
+
+    <div class="divider--soft"></div>
+
+    <section class="process" aria-label="Engagement process">
+      <h2 class="process-title">Process</h2>
+      <ol class="process-steps">
+        <li><span class="step-k">01</span><span class="step-t">Intro</span></li>
+        <li><span class="step-k">02</span><span class="step-t">NDA</span></li>
+        <li><span class="step-k">03</span><span class="step-t">Acquisition brief</span></li>
+        <li><span class="step-k">04</span><span class="step-t">Terms</span></li>
+        <li><span class="step-k">05</span><span class="step-t">Close</span></li>
+      </ol>
+      <p class="process-note">Substantive inquiries with intended use, authority, and timeline are prioritized.</p>
     </section>
+
+    <div class="divider--soft"></div>
+
+    <div class="confidential-note">Primary acquisition path: request the acquisition brief below.</div>
+
+    <div class="form-panel">
+      <div class="form-title">Confidential — acquisition brief requests only.</div>
+      <div class="form-divider"></div>
+
+      <form id="inquiry-form" class="inquiry" action="https://formspree.io/f/mwvvpgbd" method="POST">
+        <div class="fields">
+          <input name="name" required placeholder="Full name" />
+          <input name="company" required placeholder="Company" />
+          <input name="email" type="email" required placeholder="Email" />
+          <textarea name="message" required placeholder="Acquisition context"></textarea>
+        </div>
+
+        <input type="hidden" name="utm_source" />
+        <input type="hidden" name="utm_medium" />
+        <input type="hidden" name="utm_campaign" />
+        <input type="hidden" name="utm_term" />
+        <input type="hidden" name="utm_content" />
+        <input type="hidden" name="referrer" />
+        <input type="hidden" name="landing_url" />
+        <input type="hidden" name="user_agent" />
+        <input type="hidden" name="timezone" />
+        <input type="hidden" name="language" />
+
+        <input type="hidden" name="_subject" value="identity.now Acquisition Inquiry" />
+        <input type="hidden" name="_next" value="https://identity.now/thanks.html" />
+        <input type="text" name="_gotcha" style="display:none" />
+
+        <button type="submit">Request Acquisition Brief</button>
+        <div class="status" aria-live="polite"></div>
+        <div class="formnote">Qualified acquisition inquiries only.</div>
+      </form>
+    </div>
+
+    <div class="resource-links" aria-label="Secondary resources">
+      <a href="/strategy.html">View Strategic Rationale →</a>
+      <a href="/valuation.html">View Valuation Context →</a>
+    </div>
 
     <footer class="asset-footer" role="contentinfo" aria-label="Representation footer">
-  <div class="footer-contact">
-    Acquisition inquiries:
-    <a href="mailto:contact@assetsnow.com">contact@assetsnow.com</a>
+      <div class="footer-contact">
+        Acquisition inquiries: <a href="mailto:contact@assetsnow.com">contact@assetsnow.com</a>
+      </div>
+
+      <div class="footer-rep">
+        Represented by <a class="rep-brand" href="https://assetsnow.com" rel="noopener">ASSETSNOW</a>
+      </div>
+
+      <div class="footer-qualifier">
+        Qualified counterparties only · <a href="https://assetsnow.com/#private-inquiries" rel="noopener">Private inquiry</a>
+      </div>
+    </footer>
   </div>
 
-  <div class="footer-rep">
-    Represented by
-    <a class="rep-brand" href="https://assetsnow.com" rel="noopener">ASSETSNOW</a>
-  </div>
+  <script>
+  (function () {
+    const form = document.getElementById("inquiry-form");
+    if (!form) return;
 
-  <div class="footer-qualifier">
-    Qualified counterparties only ·
-    <a href="https://assetsnow.com/#private-inquiries">Private inquiry</a>
-  </div>
-</footer>
-  </main>
+    const status = form.querySelector(".status");
+
+    const setVal = (name, value) => {
+      const el = form.querySelector(`[name="${name}"]`);
+      if (el) el.value = value || "";
+    };
+
+    // UTMs
+    const params = new URLSearchParams(location.search);
+    ["utm_source","utm_medium","utm_campaign","utm_term","utm_content"].forEach(k => {
+      setVal(k, params.get(k));
+    });
+
+    // Attribution
+    setVal("referrer", document.referrer || "");
+    setVal("landing_url", location.href);
+    setVal("user_agent", navigator.userAgent || "");
+    setVal("timezone", Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+    setVal("language", navigator.language || "");
+
+    // Cloudflare geo
+    fetch("/cdn-cgi/trace", { cache: "no-store" })
+      .then(r => r.text())
+      .then(txt => {
+        const map = {};
+        txt.trim().split("\n").forEach(line => {
+          const i = line.indexOf("=");
+          if (i > 0) map[line.slice(0, i)] = line.slice(i + 1);
+        });
+        setVal("cf_country", map.loc || "");
+        setVal("cf_colo", map.colo || "");
+        setVal("visitor_ip", map.ip || "");
+      })
+      .catch(()=>{});
+
+    const NEXT_URL = "https://smartdevices.com/thanks.html";
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (status) status.textContent = "Sending…";
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        });
+
+        if (!res.ok) throw new Error("Bad response");
+
+        if (status) status.textContent = "Sent. Redirecting…";
+        form.reset();
+        window.location.href = NEXT_URL;
+
+      } catch (err) {
+        if (status) status.textContent =
+          "Couldn’t send right now. Please email contact@assetsnow.com.";
+        console.error("Inquiry submit failed:", err);
+      }
+    });
+  })();
+  </script>
 </body>
 </html>
